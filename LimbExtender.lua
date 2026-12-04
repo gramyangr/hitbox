@@ -275,21 +275,19 @@ end
 
 local REMOTE_URLS = {
 	ESP = {
-		"https://raw.githubusercontent.com/AAPVdev/scripts/refs/heads/main/esp/SIXSEVENESP.lua",
-		"https://api.rubis.app/v2/scrap/qghKmrRhRUfwDnee/raw",
+		"https://raw.githubusercontent.com/gramyangr/hitbox/refs/heads/main/SIXSEVENESP.lua",
 	},
 	CHAMS = {
-		"https://raw.githubusercontent.com/AAPVdev/scripts/refs/heads/main/esp/chams.lua",
+		"https://raw.githubusercontent.com/gramyangr/hitbox/refs/heads/main/chams.lua",
 	},
 	MANAGER = {
-		"https://raw.githubusercontent.com/AAPVdev/scripts/refs/heads/main/manager/manager.lua",
-		"https://api.rubis.app/v2/scrap/HzetRxF1iap9sgRF/raw",
+		"https://raw.githubusercontent.com/gramyangr/hitbox/refs/heads/main/manager.lua",
 	},
 }
 
 local GAME_SCRIPT_URLS = {
 	[1054526971] = {
-		"https://raw.githubusercontent.com/AAPVdev/scripts/refs/heads/main/games/brm5.lua",
+		"https://raw.githubusercontent.com/gramyangr/hitbox/refs/heads/main/games/brm5.lua",
 	},
 }
 
@@ -1817,7 +1815,7 @@ function LimbExtender:_runGameScriptIfNeeded()
 			self._runningCustomSetup = true
 			local prevId = beginElevated()
 			pcall(self._customSetup, self)
-			endElevated(prevId)
+			endElevated(pId)
 			self._runningCustomSetup = false
 		end)
 		return
@@ -2094,8 +2092,8 @@ function LimbExtender.new(userSettings)
 	self._manager = mgr
 
 	if type(mgr.OnReferenceCharacterChanged) == "function" then
-		self.ReferenceCharacterChanged = mgr.ReferenceCharacterChanged
-		self._conns:Connect(mgr.ReferenceCharacterChanged, function()
+		self.ReferenceCharacterChanged = mgr.OnReferenceCharacterChanged
+		self._conns:Connect(mgr.OnReferenceCharacterChanged, function()
 			self:_updateLocalCharacter()
 		end, "MgrRef")
 	else
