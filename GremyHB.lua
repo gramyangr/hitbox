@@ -57,6 +57,7 @@ local okBoot, bootErr = pcall(function()
 	local CONFIG_FILE = "GremyHUB_Config.json"
 	local LIMB_EXTENDER_URLS = {
 		"https://raw.githubusercontent.com/gramyangr/hitbox/refs/heads/main/LimbExtender.lua",
+		"https://raw.githubusercontent.com/AAPVdev/scripts/refs/heads/main/LimbExtender.lua",
 	}
 	local CHANGELOG_URLS = {
 		"https://raw.githubusercontent.com/gramyangr/hitbox/refs/heads/main/changelogs.json",
@@ -243,18 +244,13 @@ local okBoot, bootErr = pcall(function()
 	local prefetchedLibFns = {}
 
 	do
-		local caller  = coroutine.running()
 		local pending = 0
-		local yielded = false
 
 		local function spawnFetch(fn)
 			pending = pending + 1
 			task.spawn(function()
 				pcall(fn)
 				pending = pending - 1
-				if pending == 0 and yielded and caller then
-					task.spawn(caller)
-				end
 			end)
 		end
 
@@ -283,13 +279,16 @@ local okBoot, bootErr = pcall(function()
 			end)
 		end
 
-		if pending > 0 and caller then
-			yielded = true
-			coroutine.yield()
+		local deadline = os.clock() + 10
+		while pending > 0 and os.clock() < deadline do
+			task.wait(0.05)
 		end
 	end
 
-	if not uiLE.limbExtender then return end
+	if not uiLE.limbExtender then
+		warn("[GREMY HUB] Gagal memuat LimbExtender.lua dari semua URL.")
+		return
+	end
 
 	if type(uiLE._stopSwitchWorker) == "function" then
 		uiLE._stopSwitchWorker()
@@ -320,7 +319,10 @@ local okBoot, bootErr = pcall(function()
 	end)()
 
 	local ctrl = uiLE.limbExtender.new(not isPC and { ESP = false } or nil)
-	if not ctrl then return end
+	if not ctrl then
+		warn("[GREMY HUB] Gagal menginisialisasi controller LimbExtender.")
+		return
+	end
 	uiLE.controller = ctrl
 
 	local function isControllerRunning()
@@ -374,7 +376,7 @@ local okBoot, bootErr = pcall(function()
 			if type(sel[1]) == "string" then
 				return sel[1]
 			elseif type(firstVal) == "boolean" then
-				for k, v in sel do
+				for k, v in pairs(sel) do
 					if v and type(k) == "string" then return k end
 				end
 				return nil
@@ -396,7 +398,7 @@ local okBoot, bootErr = pcall(function()
 					end
 				end
 			else
-				for k, v in sel do
+				for k, v in pairs(sel) do
 					if v and type(k) == "string" and k ~= placeholder then
 						out[#out + 1] = k
 					end
@@ -540,7 +542,7 @@ local okBoot, bootErr = pcall(function()
 			end
 		end
 		function fallback:DisconnectAll()
-			for _, c in map do
+			for _, c in pairs(map) do
 				if c and c.Connected then c:Disconnect() end
 			end
 			table.clear(map)
@@ -2042,6 +2044,7 @@ local okBoot, bootErr = pcall(function()
 
 		uiBuilding = false
 		if not okBuild then
+			warn("[GREMY HUB] Build UI error:", tostring(buildErr))
 			notifyActiveUI("Gremy HUB Error", tostring(buildErr), 5, false)
 		elseif isSwitch then
 			notifyActiveUI("Gremy HUB", "Switched to Rayfield Gen " .. tostring(version), 3, true)
@@ -2091,3 +2094,7 @@ local okBoot, bootErr = pcall(function()
 end)
 
 uiLE.loading = false
+
+if not okBoot then
+	warn("[GREMY HUB] Boot error:", tostring(bootErr))
+end
