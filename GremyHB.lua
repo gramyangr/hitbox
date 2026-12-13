@@ -10069,10 +10069,15 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local LOADING_SUBTITLES = {
-			"KING ON TOP",
-			"CREATOR OF MING KOZY RAJA", 
-			"CREATOR OF THE GOAT TEAM TRICKSTER AND SHADOW STREET", 
-			"ADIOS LOOSER", 
+			"ESMIRINGHOY",
+			"im filipino how could you tell",
+			"goddamn discrete structures",
+			"im ovulating",
+			"im a stupid skid",
+			"ching chang chong",
+			"jenson's huang",
+			"ts so overrated",
+			"yall this script is 3 years old",
 	}
 	local THEMES_V2      = { "default", "cobalt", "ember", "amethyst", "frost", "rose" }
 	local TRACER_ORIGINS = { "Bottom", "Center", "Mouse", "Top" }
@@ -10151,7 +10156,7 @@ local okBoot, bootErr = pcall(function()
 		uiLE.uiLibrary = Rayfield
 
 		local Window = Rayfield:CreateWindow({
-			name          = "GREMY HUB",
+			name          ="GREMY HUB",
 			subtitle      = LOADING_SUBTITLES[math.random(#LOADING_SUBTITLES)],
 			theme         = "default",
 			sidebarLayout = true,
@@ -10875,7 +10880,7 @@ local okBoot, bootErr = pcall(function()
 		end)
 
 		Tabs.Settings:CreateButton({
-			name        = "Unload GREMY HUB",
+			name        = "Unload AXIOS",
 			description = "Tear down UI, scanners, and controller cleanly",
 			callback    = function()
 				task.defer(unloadAll)
