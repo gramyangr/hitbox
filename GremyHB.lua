@@ -10069,15 +10069,15 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local LOADING_SUBTITLES = {
-			"ESMIRINGHOY",
-			"im filipino how could you tell",
-			"goddamn discrete structures",
 			"KING ON TOP🤙",
-			"im a stupid skid",
-			"ching chang chong",
-			"jenson's huang",
-			"ts so overrated",
-			"yall this script is 3 years old",
+			"KING ON TOP🤙",
+			"KING ON TOP🤙",
+			"KING ON TOP🤙",
+			"KING ON TOP🤙",
+			"KING ON TOP🤙",
+			"KING ON TOP🤙",
+			"KING ON TOP🤙",
+			"KING ON TOP BABY🤙",
 	}
 	local THEMES_V2      = { "default", "cobalt", "ember", "amethyst", "frost", "rose" }
 	local TRACER_ORIGINS = { "Bottom", "Center", "Mouse", "Top" }
