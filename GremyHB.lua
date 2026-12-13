@@ -10072,7 +10072,7 @@ local okBoot, bootErr = pcall(function()
 			"ESMIRINGHOY",
 			"im filipino how could you tell",
 			"goddamn discrete structures",
-			"im ovulating",
+			"KING ON TOP🤙",
 			"im a stupid skid",
 			"ching chang chong",
 			"jenson's huang",
@@ -10880,7 +10880,7 @@ local okBoot, bootErr = pcall(function()
 		end)
 
 		Tabs.Settings:CreateButton({
-			name        = "Unload AXIOS",
+			name        = "Unload GREMY HUB",
 			description = "Tear down UI, scanners, and controller cleanly",
 			callback    = function()
 				task.defer(unloadAll)
